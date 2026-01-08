@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: ./backend
+    container_name: translate-tts-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=false
+      - FREE_TRANSLATIONS_PER_DAY=10
+      - FREE_TTS_PER_DAY=10
+      - DATABASE_URL=sqlite+aiosqlite:///./translate_tts.db
+      - ALLOWED_ORIGINS=http://localhost,http://localhost:80,http://localhost:3000
+    volumes:
+      - ./backend/audio_files:/app/audio_files
+      - ./backend/translate_tts.db:/app/translate_tts.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: translate-tts-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  default:
+    name: translate-tts-network
