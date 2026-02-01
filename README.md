@@ -4,10 +4,8 @@
 
 ## Можливості
 
-- **Переклад**: Українська ↔ Англійська через HuggingFace MarianMT
+- **Переклад**: Українська <-> Англійська через HuggingFace MarianMT
 - **Озвучка (TTS)**: Якісний синтез мовлення через Microsoft Edge TTS
-- **Freemium**: 10 безкоштовних перекладів і 10 озвучок на день
-- **Сучасний UI**: React + Tailwind CSS
 
 ## Швидкий старт
 
@@ -15,7 +13,6 @@
 
 1. **Запустіть backend** - подвійний клік на `start-backend.bat`
 2. **Запустіть frontend** - подвійний клік на `start-frontend.bat`
-3. **Відкрийте** http://localhost:5173
 
 ### Ручний запуск
 
@@ -41,17 +38,11 @@ npm run dev
 ### Docker
 
 ```bash
-# Переконайтесь, що Docker Desktop запущено!
 docker-compose up -d
 
 # Frontend: http://localhost
 # Backend: http://localhost:8000
 ```
-
-## Документація
-
-- [API Documentation](docs/API.md) - Повний опис API endpoints
-- [Setup Guide](docs/SETUP.md) - Детальна інструкція з налаштування
 
 ## Структура проекту
 
@@ -139,15 +130,11 @@ ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
 | Backend Framework | FastAPI |
 | Переклад | HuggingFace MarianMT |
 | TTS | Microsoft Edge TTS |
-| База даних | SQLite + SQLAlchemy |
-| Frontend | React 18 + TypeScript |
+| База даних | SQLite + SQLAlchemy У майбутньому PostgreSQL/mongodb|
+| Frontend | React + TypeScript |
 | Стилі | Tailwind CSS |
 | Збірка | Vite |
 
-## Перший запуск
+## Перший запуск 1-5 хв через завантаження моделей
 
-При першому запиті на переклад система завантажить моделі MarianMT з HuggingFace (~600MB). Це може зайняти 1-5 хвилин. Наступні запити будуть миттєвими.
-
-## Ліцензія
-
-MIT License
+## Ліцензія - MIT 
